@@ -694,6 +694,118 @@ html[dir="rtl"] .qzc .tgt { right: auto; left: -18px; }
 .rules .sel button { flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1.5px solid var(--line); font-size: 12.5px; font-weight: 800; color: var(--ink); }
 .rules .sel button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rules p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+/* tableau planning (managers) */
+.tbl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tbl-head h1 { margin: 0; }
+.tbl-st { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 99px; }
+.tbl-st.ok { background: rgba(61,214,140,.15); color: #3DD68C; }
+.tbl-st.ko { background: rgba(255,122,127,.15); color: #FF7A7F; }
+.tbl-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.tbl-tools input { flex: 1 1 180px; min-width: 0; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: 600 15px var(--body); }
+.tbl-leg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.tbl-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; }
+.tbl-wrap { overflow-x: auto; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.ptab { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 720px; font-variant-numeric: tabular-nums; direction: ltr; }
+.ptab th, .ptab td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; text-align: center; }
+.ptab thead th { position: sticky; top: 0; z-index: 2; background: var(--surface2); font-size: 11.5px; font-weight: 800; color: var(--muted); padding: 8px 4px; }
+.ptab thead th b { display: block; font-size: 13px; color: var(--ink); }
+.ptab thead th.today { background: var(--accent); color: var(--accent-ink); }
+.ptab thead th.today b { color: var(--accent-ink); }
+.ptab .nm { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 8px 10px; font-size: 12.5px; font-weight: 800; min-width: 130px; max-width: 150px; line-height: 1.2; }
+.ptab thead .nm { z-index: 3; background: var(--surface2); }
+.ptab .nm small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.ptab td.sh { font-size: 12.5px; font-weight: 800; line-height: 1.25; padding: 6px 3px; min-width: 64px; }
+.ptab td.sh span { display: block; }
+.ptab td.sh span + span { color: var(--muted); }
+.ptab td.matin { box-shadow: inset 3px 0 0 var(--matin); } .ptab td.midi { box-shadow: inset 3px 0 0 var(--midi); } .ptab td.soir { box-shadow: inset 3px 0 0 var(--soir); }
+.ptab td.off { background: #0B0B0B; color: #8A8478; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.ptab td.tcol { background: rgba(255,199,44,.07); }
+.ptab td.bad { outline: 2px solid #FF5A60; outline-offset: -2px; background: rgba(255,90,96,.14); }
+.ptab td.bad::after { content: attr(data-why); display: block; font-size: 9.5px; font-weight: 800; color: #FF7A7F; margin-top: 2px; }
+.ptab td.tot { font-size: 12.5px; font-weight: 800; padding: 0 8px; white-space: nowrap; }
+.ptab tr.grp td { position: sticky; left: 0; text-align: left; background: var(--bg); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; }
+.ptab tfoot td { background: var(--surface2); font-size: 12px; font-weight: 800; padding: 8px 4px; }
+.ptab tfoot .nm { background: var(--surface2); }
+.ptab tr[hidden] { display: none; }
+
+/* semaine affichée, sans confusion */
+.wkban { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px 14px; border-radius: 18px; margin-bottom: 14px; background: var(--surface); }
+.wkban b { display: block; font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.2; }
+.wkban small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #3DD68C; }
+.wkban.nx { background: #3A2A06; box-shadow: inset 0 0 0 2px var(--accent); }
+.wkban.nx small { color: var(--accent); }
+.wkban { display: grid; gap: 10px; }
+.wkseg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 16px; background: var(--bg); }
+.wkseg button { min-height: 52px; border-radius: 12px; color: var(--muted); font-weight: 800; font-size: 14px; line-height: 1.2; }
+.wkban .wkseg button small { display: block; font-size: 11.5px; font-weight: 700; opacity: .85; text-transform: none; letter-spacing: 0; color: inherit; }
+.wkseg button[aria-pressed="true"] { background: var(--surface2); color: var(--ink); box-shadow: inset 0 0 0 2px #3DD68C; }
+.wkban.nx .wkseg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.chip.wkc.nx[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.wkall { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 16px; background: var(--bg); scrollbar-width: none; }
+.wkall::-webkit-scrollbar { display: none; }
+.wkall button { flex: 0 0 auto; min-height: 52px; padding: 0 14px; border-radius: 12px; color: var(--muted); font-weight: 800; font-size: 13px; line-height: 1.2; }
+.wkban .wkall button small { display: block; font-size: 11.5px; font-weight: 700; opacity: .85; text-transform: none; letter-spacing: 0; color: inherit; }
+.wkall button.cur { box-shadow: inset 0 0 0 1.5px #3DD68C; }
+.wkall button[aria-pressed="true"] { background: var(--surface2); color: var(--ink); box-shadow: inset 0 0 0 2px #3DD68C; }
+.wkban.nx .wkall button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+/* quiz à niveaux */
+.lvmap { display: grid; gap: 0; margin-top: 4px; }
+.lvpath { display: block; width: 3px; height: 14px; margin: 0 auto; background: var(--line); border-radius: 2px; }
+.lvnode { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; padding: 14px; border-radius: 20px; background: var(--surface2); color: var(--ink); border: 2px solid transparent; }
+.lvnode .ico { flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--bg); }
+.lvnode .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lvnode small { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lvnode b { font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1.15; }
+.lvnode em { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.3; }
+.lvnode em.inf { color: var(--ink); font-weight: 700; }
+.lvnode .go { flex-shrink: 0; padding: 10px 14px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 14px; }
+.lvnode.open { border-color: var(--accent); animation: lvpulse 2s ease-in-out infinite; }
+.lvnode.done { border-color: #2F8F5B; }
+.lvnode.lock { opacity: .55; }
+.lvnode.lock .ico { filter: grayscale(1); }
+.lvnode .lockico { font-size: 22px; }
+@keyframes lvpulse { 50% { box-shadow: 0 0 0 6px rgba(255,199,44,.15); } }
+.stars { display: inline-flex; gap: 2px; font-size: 22px; line-height: 1; }
+.stars i { font-style: normal; color: var(--line); }
+.stars i.on { color: var(--accent); }
+.qz-end .stars { font-size: 40px; justify-content: center; }
+.qz-end .big span { font-size: 22px; color: var(--muted); }
+.qz-end .msg { font-size: 17px; font-weight: 800; color: var(--ink); }
+.qz-end.win { position: relative; overflow: hidden; box-shadow: inset 0 0 0 2px var(--accent); }
+.qz-end .conf { position: absolute; inset: 0; pointer-events: none; }
+.qz-end .conf i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; opacity: 0; animation: fall 1.8s ease-in forwards; }
+.qz-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.qz-dots i { height: 8px; border-radius: 99px; background: var(--surface2); }
+.qz-dots i.c { background: var(--muted); }
+.qz-dots i.g { background: #3DD68C; }
+.qz-dots i.b { background: #FF7A7F; }
+.lvmini { display: flex; flex-wrap: wrap; gap: 6px; }
+.lvmini span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 99px; background: var(--surface2); }
+.pod .lv { display: block; font-size: 11px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+.lb .nm small { display: block; font-size: 11px; font-weight: 800; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .lvnode.open { animation: none; } .qz-end .conf { display: none; } }
+
+/* annonce des niveaux */
+.qztrack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.qztrack span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 12px; background: var(--surface2); font-size: 13px; font-weight: 800; color: var(--muted); }
+.qztrack span.done { background: rgba(61,214,140,.15); color: #3DD68C; }
+.qztrack span.open { box-shadow: inset 0 0 0 2px var(--accent); color: var(--ink); }
+.qztrack b { font-size: 16px; }
+#qzpop .box.news { gap: 12px; }
+#qzpop .newtag { justify-self: center; font-size: 12px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); animation: bob 1.4s ease-in-out infinite; }
+#qzpop .nlv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#qzpop .nlv div { display: grid; justify-items: center; gap: 4px; padding: 12px 4px; border-radius: 16px; background: var(--surface2); }
+#qzpop .nlv div.open { box-shadow: inset 0 0 0 2px var(--accent); }
+#qzpop .nlv div.lock { opacity: .6; }
+#qzpop .nlv b { font-size: 28px; line-height: 1; }
+#qzpop .nlv span { font-size: 12.5px; font-weight: 800; color: var(--ink); text-align: center; }
+#qzpop .nlv small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.tab[data-tab="quiz"].new::before { content: "NEW"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 8.5px; font-weight: 900; letter-spacing: .06em; padding: 1px 5px; border-radius: 99px; background: var(--live, #E5484D); color: #fff; z-index: 1; }
+.tab[data-tab="quiz"].new.dot::after { display: none; }
+@media (prefers-reduced-motion: reduce) { #qzpop .newtag { animation: none; } }
 </style>
 
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><symbol id="burger" viewBox="0 0 120 100">
@@ -739,7 +851,7 @@ html[dir="rtl"] .qzc .tgt { right: auto; left: -18px; }
 
 <script>
 const FORECAST = {"y":2026,"m":11,"days":[[1,35075,415,44194,510],[2,25945,318,32690,391],[3,26767,347,33727,427],[4,30489,382,38416,470],[5,30177,376,38023,462],[6,36822,427,46396,525],[7,38159,472,48080,581],[8,27459,339,34598,417],[9,25109,307,31637,378],[10,25300,348,31878,428],[11,27102,351,34148,432],[12,19750,242,24885,298],[13,25736,303,32428,373],[14,38562,445,48589,547],[15,27888,315,35139,387],[16,23464,299,29564,368],[17,25101,330,31628,406],[18,23762,323,29940,397],[19,21806,285,27475,351],[20,22922,319,28881,392],[21,33786,419,42570,515],[22,28627,359,36070,442],[23,22182,301,27949,370],[24,20402,273,25706,336],[25,24863,298,31328,367],[26,24677,322,31093,396],[27,30160,396,38001,487],[28,38823,441,48917,542],[29,30973,356,39026,438],[30,26960,345,33969,424]]};
-const QUIZ_Q = [{"c":"Made For You","q":"Comment l'initiateur lit-il son écran ?","a":["De gauche à droite, du haut vers le bas","De droite à gauche, du bas vers le haut","Les plus grosses commandes d'abord","Les commandes drive d'abord"]},{"c":"Made For You","q":"En combien de temps l'initiateur doit-il réagir à l'apparition d'une commande ?","a":["5 secondes","10 secondes","30 secondes","1 minute"]},{"c":"Made For You","q":"Comment l'initiateur met-il les pains dans le toasteur ou le steamer ?","a":["Deux par deux","Un par un","Quatre par quatre","Tous en même temps"]},{"c":"Made For You","q":"Quel principe l'initiateur suit-il pour les pains ?","a":["« Autant de mains, autant de pains »","« Premier arrivé, premier servi »","« Toujours un pain d'avance »","« Un pain par commande »"]},{"c":"Made For You","q":"Par quoi l'initiateur commence-t-il une commande ?","a":["Les pains, ensuite l'emballage","L'emballage, ensuite les pains","Le sticker, ensuite les pains","Il sert d'abord la commande à l'écran"]},{"c":"Made For You","q":"Que met l'initiateur sur l'emballage ?","a":["Le sticker de la commande Grill","Le ticket de caisse","Le prix du sandwich","Le nom du client"]},{"c":"Made For You","q":"Entre l'initiateur et l'assembleur, quel principe s'applique aux pains ?","a":["« Tirer et ne pas pousser »","« Pousser et ne pas tirer »","« Passer de main en main »","« Laisser sur le comptoir »"]},{"c":"Made For You","q":"De quoi l'initiateur est-il responsable ?","a":["De la qualité des pains toastés","De l'approvisionnement de la table à garniture","Des niveaux de l'UHC","De la présentation du plateau"]},{"c":"Made For You","q":"Les pains toastés ne sont pas conformes au standard. Que fait l'initiateur ?","a":["Il ne les sert pas","Il les sert quand même","Il les passe au Finisher pour vérification","Il demande l'avis du client"]},{"c":"Made For You","q":"Quelle est la seule tâche secondaire de l'initiateur ?","a":["Nettoyer son toasteur en restant vigilant aux commandes","Approvisionner la table à garniture","Faire le Tempering","Préparer les Finger Food"]},{"c":"Made For You","q":"Qui est responsable de la table à garniture ?","a":["L'assembleur","L'initiateur","Le Batch Cooker","Le Presenter"]},{"c":"Made For You","q":"L'assembleur fait la garniture en suivant…","a":["Le « golden standard »","Sa propre méthode","La demande de l'initiateur","La photo du menu"]},{"c":"Made For You","q":"S'il n'y a pas de personne dédiée, qui peut faire le Tempering ?","a":["L'assembleur","Le Finisher","L'expéditeur","Le Runner"]},{"c":"Made For You","q":"Qui met la protéine sur le pain garni ?","a":["Le Finisher","L'assembleur","L'initiateur","Le Batch Cooker"]},{"c":"Made For You","q":"Comment le Finisher fait-il passer le sandwich emballé sur l'OAT ?","a":["Il le pousse, sans le jeter","Il le lance vers l'expéditeur","Il le donne directement au client","Il le remet dans l'UHC"]},{"c":"Made For You","q":"Que fait le Finisher des produits dont le timer est dépassé ?","a":["Il les jette","Il les sert en priorité","Il les remet dans l'UHC","Il les garde pour le repas de l'équipe"]},{"c":"Made For You","q":"Qui prend en charge les tiroirs vides sur l'UHC ?","a":["Le Batch Cooker","L'initiateur","Le Presenter","L'expéditeur"]},{"c":"Made For You","q":"Que regarde le Batch Cooker pour savoir quoi cuire ?","a":["Le niveau affiché par l'e-production","L'écran de l'expéditeur","Les tickets des clients","Ce que demande le Runner"]},{"c":"Made For You","q":"Comment le Batch Cooker insère-t-il les tiroirs dans l'UHC ?","a":["Du haut vers le bas, en respectant la rotation","Du bas vers le haut","Là où il reste de la place","Toujours au même endroit"]},{"c":"Made For You","q":"Quand il n'a pas d'autre tâche, que prend en charge le Batch Cooker ?","a":["Les Finger Food (croquettes, Nuggets)","Les boissons","Le nettoyage de la salle","La présentation des plateaux"]},{"c":"Made For You","q":"Qui joue le rôle de Chaser ?","a":["Le manager","L'initiateur","Le Runner","N'importe quel équipier"]},{"c":"Made For You","q":"En production, où le Chaser intervient-il en priorité ?","a":["À la table à garniture, entre l'initiateur et l'assembleur","À la caisse","En salle","Au parking du drive"]},{"c":"Communications","q":"Avec quel poste l'initiateur n'a-t-il pas de communication ?","a":["Le Batch Cooker","L'assembleur","Le Finisher","Il communique avec tous les postes"]},{"c":"Communications","q":"Quand l'assembleur communique-t-il avec l'initiateur et le Finisher ?","a":["Lorsqu'il quitte son poste","À chaque sandwich","Seulement pour les grosses commandes","Jamais"]},{"c":"Communications","q":"Pourquoi le Finisher communique-t-il avec le Batch Cooker ?","a":["Pour une commande exceptionnelle ou un changement de niveaux","Pour demander des pains","Pour lui passer les stickers Grill","Pour organiser l'OAT"]},{"c":"Zone Delivery","q":"Comment l'expéditeur traite-t-il les commandes ?","a":["Il entame la 1re commande en entier, puis la suivante","Il prépare plusieurs commandes à la fois","Il commence par les plus courtes","Il commence par les dernières arrivées"]},{"c":"Zone Delivery","q":"Qui organise et nettoie l'OAT ?","a":["L'expéditeur","Le Presenter","Le Runner","Le Batch Cooker"]},{"c":"Zone Delivery","q":"Quel plateau le Runner prend-il en charge ?","a":["Le 1er plateau disponible","La commande la plus courte","La commande la plus longue","Le plateau choisi par le client"]},{"c":"Zone Delivery","q":"Par quoi le Runner commence-t-il un plateau ?","a":["Les frites","Les boissons","Les desserts","Les condiments"]},{"c":"Zone Delivery","q":"Qui « bump » la commande de l'écran expéditeur ?","a":["Le Presenter","Le Runner","L'expéditeur","L'initiateur"]},{"c":"Zone Delivery","q":"Une fois la commande donnée au client, que fait le Presenter ?","a":["Il sert la commande de l'écran mini ORB","Il nettoie l'OAT","Il appelle le Runner suivant","Il recompte la caisse"]},{"c":"Zone Delivery","q":"Quelle est une tâche secondaire du Presenter ?","a":["Nettoyer la vitre de la zone Delivery","Faire le Tempering","Cuire les Pattys","Toaster les pains"]},{"c":"Températures","q":"Quelle est la température de la zone de danger ?","a":["7 °C à 63 °C","0 °C à 40 °C","10 °C à 27 °C","21 °C à 32 °C"]},{"c":"Températures","q":"Quelle est la température ambiante ?","a":["10 °C à 27 °C","7 °C à 63 °C","21 °C à 32 °C","39 °C à 59 °C"]},{"c":"Températures","q":"Quelle est la température de l'eau tiède ?","a":["21 °C à 32 °C","10 °C à 20 °C","35 °C à 45 °C","50 °C à 60 °C"]},{"c":"Températures","q":"Quelle est la température de la table à garniture ?","a":["39 °C à 59 °C","7 °C à 20 °C","21 °C à 32 °C","63 °C à 74 °C"]},{"c":"Températures","q":"Qu'est-ce que le Tempering ?","a":["Sortir les produits avant utilisation pour qu'ils soient à température ambiante","Cuire les produits à l'avance","Remettre les produits au congélateur","Réchauffer les produits dans l'UHC"]},{"c":"DLC secondaire","q":"Quelle est la DLC secondaire du pain ?","a":["48 h, et 4 h une fois décongelé","24 h, et 2 h une fois décongelé","72 h","7 jours"]},{"c":"DLC secondaire","q":"Quelle est la DLC secondaire du ketchup BIB ?","a":["7 jours","48 h","24 h","30 jours"]},{"c":"DLC secondaire","q":"Quelle est la DLC de la salade et de l'oignon préparés ?","a":["8 h en chambre positive, 2 h sur la table","24 h en chambre positive, 4 h sur la table","48 h","2 h en chambre positive, 30 min sur la table"]},{"c":"DLC secondaire","q":"Quelle est la DLC des tomates ?","a":["3 h : 1 h de tempering et 2 h sur la table","8 h sur la table","24 h","30 min"]},{"c":"DLC secondaire","q":"Quelle est la DLC de l'oignon frit une fois ouvert ?","a":["72 h","24 h","8 h","7 jours"]},{"c":"DLC secondaire","q":"Quelle est la DLC des sirops ?","a":["72 jours","72 heures","7 jours","30 jours"]},{"c":"DLC secondaire","q":"Quelle est la DLC du lait UHT ?","a":["24 h","72 h","7 jours","30 jours"]},{"c":"DLC secondaire","q":"Quelle est la DLC du Minute Maid ?","a":["30 jours, et 24 h une fois décongelé","7 jours","72 h","48 h"]},{"c":"DLC secondaire","q":"Quelle est la DLC du fromage en sachet ouvert ?","a":["48 h","24 h","72 h","8 h"]},{"c":"DLC secondaire","q":"Quelle est la DLC d'un sachet entamé en zone de service ?","a":["24 h","72 h","4 h","7 jours"]},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on l'eau des seaux à chiffon ?","a":["Toutes les 4 h","Toutes les 15 min","Toutes les 24 h","Une fois par semaine"]},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on la plonge ?","a":["Toutes les 4 h","Toutes les 30 min","Toutes les 12 h","Une fois par jour"]},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on les chiffons ?","a":["Toutes les 15 min","Toutes les 4 h","Toutes les 2 h","Une fois par jour"]},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on les vaporisateurs (vapos) ?","a":["Toutes les 24 h","Toutes les 4 h","Toutes les 15 min","Tous les 7 jours"]},{"c":"Temps de cuisson","q":"Combien de temps le pain passe-t-il au toaster ?","a":["22 secondes","8 secondes","35 secondes","1 minute"]},{"c":"Temps de cuisson","q":"Combien de temps le pain passe-t-il au steamer ?","a":["8 secondes","22 secondes","15 secondes","45 secondes"]},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson du McChicken, des wraps et du Mythic ?","a":["4 min 30 s","3 min 15 s","3 min","7 min"]},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson des burgers, filets et Finger Food ?","a":["3 min 15 s","4 min 30 s","3 min","2 min"]},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson des frites ?","a":["3 min","7 min","3 min 15 s","4 min 30 s"]},{"c":"Temps de cuisson","q":"Combien de temps dure l'égouttage ?","a":["5 à 10 secondes","30 secondes","1 minute","2 secondes"]},{"c":"Temps de cuisson","q":"Quel est le temps de récupération de l'huile ?","a":["100 secondes","30 secondes","3 minutes","10 secondes"]},{"c":"Temps de cuisson","q":"À quelle température doit être la viande pour la sécurité, puis pour la qualité ?","a":["69 °C pour la sécurité, 74 °C pour la qualité","63 °C pour la sécurité, 69 °C pour la qualité","74 °C pour la sécurité, 80 °C pour la qualité","59 °C pour la sécurité, 63 °C pour la qualité"]},{"c":"Temps de retenue","q":"Combien de temps peut-on garder les frites ?","a":["7 min","3 min","10 min","20 min"]},{"c":"Temps de retenue","q":"Combien de temps peut-on garder la viande dans l'UHC ?","a":["8 min","20 min","7 min","15 min"]},{"c":"Temps de retenue","q":"Combien de temps peut-on garder le poulet et le poisson dans l'UHC ?","a":["20 min","8 min","30 min","7 min"]},{"c":"Temps de retenue","q":"Combien de temps un produit peut-il attendre à l'OAT ?","a":["0 seconde : il part tout de suite","2 min","5 min","8 min"]},{"c":"Temps de retenue","q":"Quel est le temps de retrait de la viande 10:1 ?","a":["18 secondes","15 secondes","22 secondes","8 secondes"]},{"c":"Glaces","q":"Combien de temps tire-t-on la glace d'un McFlurry ?","a":["10 secondes","5 à 7 secondes","15 secondes","3 secondes"]},{"c":"Glaces","q":"Combien de temps tire-t-on la glace d'un Sundae ?","a":["5 à 7 secondes","10 secondes","15 secondes","2 secondes"]},{"c":"Glaces","q":"Combien pèse un cornet de glace ?","a":["75 g","113 g","155 g","50 g"]},{"c":"Glaces","q":"Quel est le grammage d'un Sundae ?","a":["113 g sans garniture + 30 ml de topping","75 g + 30 ml de topping","155 g + 60 ml de topping","100 g sans topping"]},{"c":"Glaces","q":"Combien pèse un McFlurry sans garniture ?","a":["155 g","113 g","75 g","200 g"]},{"c":"Grammages","q":"Combien pèse une petite frite ?","a":["80 g","114 g","160 g","60 g"]},{"c":"Grammages","q":"Combien pèse une moyenne frite ?","a":["114 g","80 g","160 g","100 g"]},{"c":"Grammages","q":"Combien pèse une maxi frite ?","a":["160 g","114 g","200 g","150 g"]},{"c":"Grammages","q":"Combien pèse une viande 10:1 ?","a":["45 g","113 g","150 g","30 g"]},{"c":"Grammages","q":"Combien pèse une viande 4:1 ?","a":["113 g","45 g","150 g","90 g"]},{"c":"Grammages","q":"Combien pèse une viande 3:1 ?","a":["150 g","113 g","45 g","200 g"]},{"c":"Standards qualité","q":"Quel est le standard de service ?","a":["Fiable, amical, rapide","Rapide, bon marché, propre","Poli, discret, silencieux","Chaud, frais, salé"]},{"c":"Standards qualité","q":"À quoi ressemblent des frites au standard ?","a":["Dorées et croustillantes dehors, blanches dedans","Brunes et molles","Pâles et sans sel","Croustillantes dedans et dehors"]},{"c":"Standards qualité","q":"À quoi ressemble un pain au standard ?","a":["Chaud, toasté uniformément, doré, pas écrasé","Froid et moelleux","Toasté d'un seul côté","Bien écrasé pour tenir la garniture"]},{"c":"Standards qualité","q":"Quel est le temps de préparation d'un sandwich ?","a":["35 à 50 secondes","15 à 20 secondes","1 à 2 minutes","90 secondes"]},{"c":"Nettoyage","q":"Combien d'étapes compte la plonge (nettoyage et aseptisation) ?","a":["7","5","4","3"]},{"c":"Nettoyage","q":"À quelle température est l'eau du prélavage, du nettoyage et du rinçage ?","a":["50 °C","21 °C","30 °C","70 °C"]},{"c":"Nettoyage","q":"Combien de temps dure l'aseptisation à la plonge ?","a":["1 minute","15 secondes","5 minutes","30 minutes"]},{"c":"Nettoyage","q":"Pourquoi rince-t-on à l'eau froide après l'aseptisation ?","a":["Pour éliminer toutes les traces d'aseptisant","Pour refroidir les ustensiles","Pour économiser l'eau chaude","Pour enlever la graisse"]},{"c":"Nettoyage","q":"Combien de temps laisse-t-on tremper les chiffons comptoir dans la solution chlorée ?","a":["30 minutes","5 minutes","1 heure","15 minutes"]},{"c":"Nettoyage","q":"Combien de temps immerge-t-on les tomates dans l'eau chlorée ?","a":["5 minutes","1 minute","15 minutes","30 minutes"]},{"c":"Nettoyage","q":"Combien d'eau ajoute-t-on à un sachet d'oignons déshydratés ?","a":["2 L d'eau froide (moins de 21 °C)","1 L d'eau tiède","5 L d'eau chaude","2 L d'eau chaude"]},{"c":"Lavage des mains","q":"Tous les combien se lave-t-on les mains, au minimum ?","a":["Toutes les 30 min","Toutes les heures","Toutes les 2 h","Seulement en arrivant"]},{"c":"Lavage des mains","q":"Combien de temps se savonne-t-on les mains et les avant-bras ?","a":["1 minute","10 secondes","20 secondes","3 minutes"]},{"c":"Lavage des mains","q":"Combien de doses de savon bactéricide prend-on ?","a":["2","1","3","5"]},{"c":"Lavage des mains","q":"Avec quoi se sèche-t-on les mains ?","a":["Un essuie-mains à usage unique","Son tablier","Un chiffon comptoir","Le sèche-mains à air chaud seulement"]},{"c":"Sécurité alimentaire","q":"Un cheveu tombe dans la nourriture. C'est quelle contamination ?","a":["Physique","Chimique","Microbiologique","Croisée"]},{"c":"Sécurité alimentaire","q":"Un produit aseptisant tombe dans la nourriture. C'est quelle contamination ?","a":["Chimique","Physique","Microbiologique","Naturelle"]},{"c":"Sécurité alimentaire","q":"Quels sont les 4 facteurs de multiplication des microbes ?","a":["Température, temps, nourriture, humidité","Lumière, air, sel, sucre","Froid, eau, savon, temps","Chaleur, bruit, air, humidité"]},{"c":"Formation","q":"En combien de séquences se déroule la formation d'un poste ?","a":["3","2","4","5"]},{"c":"Formation","q":"Quels sont les deux principaux outils du formateur ?","a":["Le chevalier de formation et le 4321","La vidéo et le quiz","Le planning et l'e-production","Le FCP et le KVS"]},{"c":"Formation","q":"Que contient la séquence 3 de la formation ?","a":["L'entraînement et le feedback du formateur","Les attentes du poste","Les vidéos d'intégration","L'intégration RH"]},{"c":"Postes","q":"Quelles sont les étapes du poste frites ?","a":["Plonger, agiter, vider, saler, remplir","Saler, plonger, vider, remplir, agiter","Remplir, saler, plonger, vider, agiter","Vider, plonger, remplir, saler, agiter"]},{"c":"Postes","q":"Que prépare le poste Beverage ?","a":["Les boissons et les desserts froids","Les frites","Les sandwiches","Les condiments"]},{"c":"Postes","q":"Quelle est une tâche secondaire de l'assembleur ?","a":["Approvisionner les stocks et sortir le tempering","Toaster les pains","Bumper la commande","Cuire les Pattys"]}];
+const QUIZ_Q = [{"c":"Made For You","q":"Comment l'initiateur lit-il son écran ?","a":["De gauche à droite, du haut vers le bas","De droite à gauche, du bas vers le haut","Les plus grosses commandes d'abord","Les commandes drive d'abord"],"l":1},{"c":"Made For You","q":"En combien de temps l'initiateur doit-il réagir à l'apparition d'une commande ?","a":["5 secondes","10 secondes","30 secondes","1 minute"],"l":1},{"c":"Made For You","q":"Comment l'initiateur met-il les pains dans le toasteur ou le steamer ?","a":["Deux par deux","Un par un","Quatre par quatre","Tous en même temps"],"l":1},{"c":"Made For You","q":"Quel principe l'initiateur suit-il pour les pains ?","a":["« Autant de mains, autant de pains »","« Premier arrivé, premier servi »","« Toujours un pain d'avance »","« Un pain par commande »"],"l":1},{"c":"Made For You","q":"Par quoi l'initiateur commence-t-il une commande ?","a":["Les pains, ensuite l'emballage","L'emballage, ensuite les pains","Le sticker, ensuite les pains","Il sert d'abord la commande à l'écran"],"l":1},{"c":"Made For You","q":"Que met l'initiateur sur l'emballage ?","a":["Le sticker de la commande Grill","Le ticket de caisse","Le prix du sandwich","Le nom du client"],"l":1},{"c":"Made For You","q":"Entre l'initiateur et l'assembleur, quel principe s'applique aux pains ?","a":["« Tirer et ne pas pousser »","« Pousser et ne pas tirer »","« Passer de main en main »","« Laisser sur le comptoir »"],"l":1},{"c":"Made For You","q":"De quoi l'initiateur est-il responsable ?","a":["De la qualité des pains toastés","De l'approvisionnement de la table à garniture","Des niveaux de l'UHC","De la présentation du plateau"],"l":1},{"c":"Made For You","q":"Les pains toastés ne sont pas conformes au standard. Que fait l'initiateur ?","a":["Il ne les sert pas","Il les sert quand même","Il les passe au Finisher pour vérification","Il demande l'avis du client"],"l":1},{"c":"Made For You","q":"Quelle est la seule tâche secondaire de l'initiateur ?","a":["Nettoyer son toasteur en restant vigilant aux commandes","Approvisionner la table à garniture","Faire le Tempering","Préparer les Finger Food"],"l":1},{"c":"Made For You","q":"Qui est responsable de la table à garniture ?","a":["L'assembleur","L'initiateur","Le Batch Cooker","Le Presenter"],"l":1},{"c":"Made For You","q":"L'assembleur fait la garniture en suivant…","a":["Le « golden standard »","Sa propre méthode","La demande de l'initiateur","La photo du menu"],"l":1},{"c":"Made For You","q":"S'il n'y a pas de personne dédiée, qui peut faire le Tempering ?","a":["L'assembleur","Le Finisher","L'expéditeur","Le Runner"],"l":1},{"c":"Made For You","q":"Qui met la protéine sur le pain garni ?","a":["Le Finisher","L'assembleur","L'initiateur","Le Batch Cooker"],"l":1},{"c":"Made For You","q":"Comment le Finisher fait-il passer le sandwich emballé sur l'OAT ?","a":["Il le pousse, sans le jeter","Il le lance vers l'expéditeur","Il le donne directement au client","Il le remet dans l'UHC"],"l":1},{"c":"Made For You","q":"Que fait le Finisher des produits dont le timer est dépassé ?","a":["Il les jette","Il les sert en priorité","Il les remet dans l'UHC","Il les garde pour le repas de l'équipe"],"l":1},{"c":"Made For You","q":"Qui prend en charge les tiroirs vides sur l'UHC ?","a":["Le Batch Cooker","L'initiateur","Le Presenter","L'expéditeur"],"l":1},{"c":"Made For You","q":"Que regarde le Batch Cooker pour savoir quoi cuire ?","a":["Le niveau affiché par l'e-production","L'écran de l'expéditeur","Les tickets des clients","Ce que demande le Runner"],"l":1},{"c":"Made For You","q":"Comment le Batch Cooker insère-t-il les tiroirs dans l'UHC ?","a":["Du haut vers le bas, en respectant la rotation","Du bas vers le haut","Là où il reste de la place","Toujours au même endroit"],"l":1},{"c":"Made For You","q":"Quand il n'a pas d'autre tâche, que prend en charge le Batch Cooker ?","a":["Les Finger Food (croquettes, Nuggets)","Les boissons","Le nettoyage de la salle","La présentation des plateaux"],"l":1},{"c":"Made For You","q":"Qui joue le rôle de Chaser ?","a":["Le manager","L'initiateur","Le Runner","N'importe quel équipier"],"l":1},{"c":"Made For You","q":"En production, où le Chaser intervient-il en priorité ?","a":["À la table à garniture, entre l'initiateur et l'assembleur","À la caisse","En salle","Au parking du drive"],"l":1},{"c":"Communications","q":"Avec quel poste l'initiateur n'a-t-il pas de communication ?","a":["Le Batch Cooker","L'assembleur","Le Finisher","Il communique avec tous les postes"],"l":1},{"c":"Communications","q":"Quand l'assembleur communique-t-il avec l'initiateur et le Finisher ?","a":["Lorsqu'il quitte son poste","À chaque sandwich","Seulement pour les grosses commandes","Jamais"],"l":1},{"c":"Communications","q":"Pourquoi le Finisher communique-t-il avec le Batch Cooker ?","a":["Pour une commande exceptionnelle ou un changement de niveaux","Pour demander des pains","Pour lui passer les stickers Grill","Pour organiser l'OAT"],"l":1},{"c":"Zone Delivery","q":"Comment l'expéditeur traite-t-il les commandes ?","a":["Il entame la 1re commande en entier, puis la suivante","Il prépare plusieurs commandes à la fois","Il commence par les plus courtes","Il commence par les dernières arrivées"],"l":1},{"c":"Zone Delivery","q":"Qui organise et nettoie l'OAT ?","a":["L'expéditeur","Le Presenter","Le Runner","Le Batch Cooker"],"l":1},{"c":"Zone Delivery","q":"Quel plateau le Runner prend-il en charge ?","a":["Le 1er plateau disponible","La commande la plus courte","La commande la plus longue","Le plateau choisi par le client"],"l":1},{"c":"Zone Delivery","q":"Par quoi le Runner commence-t-il un plateau ?","a":["Les frites","Les boissons","Les desserts","Les condiments"],"l":1},{"c":"Zone Delivery","q":"Qui « bump » la commande de l'écran expéditeur ?","a":["Le Presenter","Le Runner","L'expéditeur","L'initiateur"],"l":1},{"c":"Zone Delivery","q":"Une fois la commande donnée au client, que fait le Presenter ?","a":["Il sert la commande de l'écran mini ORB","Il nettoie l'OAT","Il appelle le Runner suivant","Il recompte la caisse"],"l":1},{"c":"Zone Delivery","q":"Quelle est une tâche secondaire du Presenter ?","a":["Nettoyer la vitre de la zone Delivery","Faire le Tempering","Cuire les Pattys","Toaster les pains"],"l":1},{"c":"Températures","q":"Quelle est la température de la zone de danger ?","a":["7 °C à 63 °C","0 °C à 40 °C","10 °C à 27 °C","21 °C à 32 °C"],"l":3},{"c":"Températures","q":"Quelle est la température ambiante ?","a":["10 °C à 27 °C","7 °C à 63 °C","21 °C à 32 °C","39 °C à 59 °C"],"l":3},{"c":"Températures","q":"Quelle est la température de l'eau tiède ?","a":["21 °C à 32 °C","10 °C à 20 °C","35 °C à 45 °C","50 °C à 60 °C"],"l":3},{"c":"Températures","q":"Quelle est la température de la table à garniture ?","a":["39 °C à 59 °C","7 °C à 20 °C","21 °C à 32 °C","63 °C à 74 °C"],"l":3},{"c":"Températures","q":"Qu'est-ce que le Tempering ?","a":["Sortir les produits avant utilisation pour qu'ils soient à température ambiante","Cuire les produits à l'avance","Remettre les produits au congélateur","Réchauffer les produits dans l'UHC"],"l":3},{"c":"DLC secondaire","q":"Quelle est la DLC secondaire du pain ?","a":["48 h, et 4 h une fois décongelé","24 h, et 2 h une fois décongelé","72 h","7 jours"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC secondaire du ketchup BIB ?","a":["7 jours","48 h","24 h","30 jours"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC de la salade et de l'oignon préparés ?","a":["8 h en chambre positive, 2 h sur la table","24 h en chambre positive, 4 h sur la table","48 h","2 h en chambre positive, 30 min sur la table"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC des tomates ?","a":["3 h : 1 h de tempering et 2 h sur la table","8 h sur la table","24 h","30 min"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC de l'oignon frit une fois ouvert ?","a":["72 h","24 h","8 h","7 jours"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC des sirops ?","a":["72 jours","72 heures","7 jours","30 jours"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC du lait UHT ?","a":["24 h","72 h","7 jours","30 jours"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC du Minute Maid ?","a":["30 jours, et 24 h une fois décongelé","7 jours","72 h","48 h"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC du fromage en sachet ouvert ?","a":["48 h","24 h","72 h","8 h"],"l":2},{"c":"DLC secondaire","q":"Quelle est la DLC d'un sachet entamé en zone de service ?","a":["24 h","72 h","4 h","7 jours"],"l":2},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on l'eau des seaux à chiffon ?","a":["Toutes les 4 h","Toutes les 15 min","Toutes les 24 h","Une fois par semaine"],"l":3},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on la plonge ?","a":["Toutes les 4 h","Toutes les 30 min","Toutes les 12 h","Une fois par jour"],"l":3},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on les chiffons ?","a":["Toutes les 15 min","Toutes les 4 h","Toutes les 2 h","Une fois par jour"],"l":3},{"c":"Sécurité alimentaire","q":"Tous les combien change-t-on les vaporisateurs (vapos) ?","a":["Toutes les 24 h","Toutes les 4 h","Toutes les 15 min","Tous les 7 jours"],"l":3},{"c":"Temps de cuisson","q":"Combien de temps le pain passe-t-il au toaster ?","a":["22 secondes","8 secondes","35 secondes","1 minute"],"l":2},{"c":"Temps de cuisson","q":"Combien de temps le pain passe-t-il au steamer ?","a":["8 secondes","22 secondes","15 secondes","45 secondes"],"l":2},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson du McChicken, des wraps et du Mythic ?","a":["4 min 30 s","3 min 15 s","3 min","7 min"],"l":2},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson des burgers, filets et Finger Food ?","a":["3 min 15 s","4 min 30 s","3 min","2 min"],"l":2},{"c":"Temps de cuisson","q":"Quel est le temps de cuisson des frites ?","a":["3 min","7 min","3 min 15 s","4 min 30 s"],"l":2},{"c":"Temps de cuisson","q":"Combien de temps dure l'égouttage ?","a":["5 à 10 secondes","30 secondes","1 minute","2 secondes"],"l":2},{"c":"Temps de cuisson","q":"Quel est le temps de récupération de l'huile ?","a":["100 secondes","30 secondes","3 minutes","10 secondes"],"l":2},{"c":"Temps de cuisson","q":"À quelle température doit être la viande pour la sécurité, puis pour la qualité ?","a":["69 °C pour la sécurité, 74 °C pour la qualité","63 °C pour la sécurité, 69 °C pour la qualité","74 °C pour la sécurité, 80 °C pour la qualité","59 °C pour la sécurité, 63 °C pour la qualité"],"l":2},{"c":"Temps de retenue","q":"Combien de temps peut-on garder les frites ?","a":["7 min","3 min","10 min","20 min"],"l":2},{"c":"Temps de retenue","q":"Combien de temps peut-on garder la viande dans l'UHC ?","a":["8 min","20 min","7 min","15 min"],"l":2},{"c":"Temps de retenue","q":"Combien de temps peut-on garder le poulet et le poisson dans l'UHC ?","a":["20 min","8 min","30 min","7 min"],"l":2},{"c":"Temps de retenue","q":"Combien de temps un produit peut-il attendre à l'OAT ?","a":["0 seconde : il part tout de suite","2 min","5 min","8 min"],"l":2},{"c":"Temps de retenue","q":"Quel est le temps de retrait de la viande 10:1 ?","a":["18 secondes","15 secondes","22 secondes","8 secondes"],"l":2},{"c":"Glaces","q":"Combien de temps tire-t-on la glace d'un McFlurry ?","a":["10 secondes","5 à 7 secondes","15 secondes","3 secondes"],"l":3},{"c":"Glaces","q":"Combien de temps tire-t-on la glace d'un Sundae ?","a":["5 à 7 secondes","10 secondes","15 secondes","2 secondes"],"l":3},{"c":"Glaces","q":"Combien pèse un cornet de glace ?","a":["75 g","113 g","155 g","50 g"],"l":3},{"c":"Glaces","q":"Quel est le grammage d'un Sundae ?","a":["113 g sans garniture + 30 ml de topping","75 g + 30 ml de topping","155 g + 60 ml de topping","100 g sans topping"],"l":3},{"c":"Glaces","q":"Combien pèse un McFlurry sans garniture ?","a":["155 g","113 g","75 g","200 g"],"l":3},{"c":"Grammages","q":"Combien pèse une petite frite ?","a":["80 g","114 g","160 g","60 g"],"l":3},{"c":"Grammages","q":"Combien pèse une moyenne frite ?","a":["114 g","80 g","160 g","100 g"],"l":3},{"c":"Grammages","q":"Combien pèse une maxi frite ?","a":["160 g","114 g","200 g","150 g"],"l":3},{"c":"Grammages","q":"Combien pèse une viande 10:1 ?","a":["45 g","113 g","150 g","30 g"],"l":3},{"c":"Grammages","q":"Combien pèse une viande 4:1 ?","a":["113 g","45 g","150 g","90 g"],"l":3},{"c":"Grammages","q":"Combien pèse une viande 3:1 ?","a":["150 g","113 g","45 g","200 g"],"l":3},{"c":"Standards qualité","q":"Quel est le standard de service ?","a":["Fiable, amical, rapide","Rapide, bon marché, propre","Poli, discret, silencieux","Chaud, frais, salé"],"l":1},{"c":"Standards qualité","q":"À quoi ressemblent des frites au standard ?","a":["Dorées et croustillantes dehors, blanches dedans","Brunes et molles","Pâles et sans sel","Croustillantes dedans et dehors"],"l":1},{"c":"Standards qualité","q":"À quoi ressemble un pain au standard ?","a":["Chaud, toasté uniformément, doré, pas écrasé","Froid et moelleux","Toasté d'un seul côté","Bien écrasé pour tenir la garniture"],"l":1},{"c":"Standards qualité","q":"Quel est le temps de préparation d'un sandwich ?","a":["35 à 50 secondes","15 à 20 secondes","1 à 2 minutes","90 secondes"],"l":1},{"c":"Nettoyage","q":"Combien d'étapes compte la plonge (nettoyage et aseptisation) ?","a":["7","5","4","3"],"l":2},{"c":"Nettoyage","q":"À quelle température est l'eau du prélavage, du nettoyage et du rinçage ?","a":["50 °C","21 °C","30 °C","70 °C"],"l":2},{"c":"Nettoyage","q":"Combien de temps dure l'aseptisation à la plonge ?","a":["1 minute","15 secondes","5 minutes","30 minutes"],"l":2},{"c":"Nettoyage","q":"Pourquoi rince-t-on à l'eau froide après l'aseptisation ?","a":["Pour éliminer toutes les traces d'aseptisant","Pour refroidir les ustensiles","Pour économiser l'eau chaude","Pour enlever la graisse"],"l":2},{"c":"Nettoyage","q":"Combien de temps laisse-t-on tremper les chiffons comptoir dans la solution chlorée ?","a":["30 minutes","5 minutes","1 heure","15 minutes"],"l":2},{"c":"Nettoyage","q":"Combien de temps immerge-t-on les tomates dans l'eau chlorée ?","a":["5 minutes","1 minute","15 minutes","30 minutes"],"l":2},{"c":"Nettoyage","q":"Combien d'eau ajoute-t-on à un sachet d'oignons déshydratés ?","a":["2 L d'eau froide (moins de 21 °C)","1 L d'eau tiède","5 L d'eau chaude","2 L d'eau chaude"],"l":2},{"c":"Lavage des mains","q":"Tous les combien se lave-t-on les mains, au minimum ?","a":["Toutes les 30 min","Toutes les heures","Toutes les 2 h","Seulement en arrivant"],"l":1},{"c":"Lavage des mains","q":"Combien de temps se savonne-t-on les mains et les avant-bras ?","a":["1 minute","10 secondes","20 secondes","3 minutes"],"l":1},{"c":"Lavage des mains","q":"Combien de doses de savon bactéricide prend-on ?","a":["2","1","3","5"],"l":1},{"c":"Lavage des mains","q":"Avec quoi se sèche-t-on les mains ?","a":["Un essuie-mains à usage unique","Son tablier","Un chiffon comptoir","Le sèche-mains à air chaud seulement"],"l":1},{"c":"Sécurité alimentaire","q":"Un cheveu tombe dans la nourriture. C'est quelle contamination ?","a":["Physique","Chimique","Microbiologique","Croisée"],"l":3},{"c":"Sécurité alimentaire","q":"Un produit aseptisant tombe dans la nourriture. C'est quelle contamination ?","a":["Chimique","Physique","Microbiologique","Naturelle"],"l":3},{"c":"Sécurité alimentaire","q":"Quels sont les 4 facteurs de multiplication des microbes ?","a":["Température, temps, nourriture, humidité","Lumière, air, sel, sucre","Froid, eau, savon, temps","Chaleur, bruit, air, humidité"],"l":3},{"c":"Formation","q":"En combien de séquences se déroule la formation d'un poste ?","a":["3","2","4","5"],"l":3},{"c":"Formation","q":"Quels sont les deux principaux outils du formateur ?","a":["Le chevalier de formation et le 4321","La vidéo et le quiz","Le planning et l'e-production","Le FCP et le KVS"],"l":3},{"c":"Formation","q":"Que contient la séquence 3 de la formation ?","a":["L'entraînement et le feedback du formateur","Les attentes du poste","Les vidéos d'intégration","L'intégration RH"],"l":3},{"c":"Postes","q":"Quelles sont les étapes du poste frites ?","a":["Plonger, agiter, vider, saler, remplir","Saler, plonger, vider, remplir, agiter","Remplir, saler, plonger, vider, agiter","Vider, plonger, remplir, saler, agiter"],"l":1},{"c":"Postes","q":"Que prépare le poste Beverage ?","a":["Les boissons et les desserts froids","Les frites","Les sandwiches","Les condiments"],"l":1},{"c":"Postes","q":"Quelle est une tâche secondaire de l'assembleur ?","a":["Approvisionner les stocks et sortir le tempering","Toaster les pains","Bumper la commande","Cuire les Pattys"],"l":1}];
 /* Classement commun : coller ici l'adresse de la Google Sheet (Apps Script) quand elle sera prête. Vide = scores gardés sur chaque téléphone. */
 const QUIZ_URL = "https://script.google.com/macros/s/AKfycbxPW06by1EAHrp9Oq4RK7on37mBkqHgX6QsS5Ov3Aw5S3n4DPLl4o_yavhtPVP-eSdN/exec";
 const BADGES = {"98":["IBTISSAM HAYTOUMI",""],"100":["ZINEB MIRINIOUI",""],"85":["ELOUATASSI MARIAM",""],"89":["RABAB LAMSID",""],"41":["OUMAIMA CHAMA",""],"21":["IKRAM ELGUENBOURI",""],"26":["OUMAIMA ECHLAIH",""],"76":["AMINA","Amina Elhadri"],"20":["CHAMSS DOHA",""],"24":["SOUKAINA FALEH",""],"127":["KHANANI SOUFIANE",""],"66":["KARIM BAHRANE",""],"71":["ISMAIL EL MOHI",""],"5":["HAMZA MBARKI",""],"110":["MOUJAHID MARWANE",""],"111":["MIZOURI HAMAZA",""],"55":["ABDERRAHMANE AHAJEM",""],"178":["ELOUALIDI ABDERRAHMAN",""],"81":["ELFADILI AZIZ",""],"117":["YAHYA YADOUBI",""],"50":["EL KAMILI SAAD",""],"51":["JADID ABDELKRIM",""],"75":["ANAS ETTSOULI",""],"42":["OTHMAN","Othman Ben Fatih"],"31":["SOUHAIL FATHI",""],"116":["AYMEN","Aymen Atmoun"],"39":["FATIMA EZZAHRA EL HARCHIOUI",""],"84":["HIBA","Hiba Malih"],"40":["WASSILA KHANZA",""],"847":["","Aya Qalbi"],"52":["","Youssef Chakarnah"],"44":["","Hasna El Bazzim"],"120":["","Souhail Taleb"]};
@@ -997,7 +1109,7 @@ function heroHTML(p, now) {
     big = p.shifts.length ? "Bravo" : "Repos";
     sub = p.shifts.length ? "Le planning de la semaine prochaine arrive bientôt." : "Aucun service cette semaine.";
   }
-  return `<div class="hero rise"><div class="hello"><small class="tnum">${DNL[di]} ${dd.d} ${mShort(dd)} · ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}</small></div>
+  return `<div class="hero rise"><div class="hello"><small class="tnum">${DNL[(t.getUTCDay() + 6) % 7]} ${t.getUTCDate()} ${mShort({ m: MONTHS[t.getUTCMonth()] })} · ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}</small></div>
     <div class="name">Salut, ${esc(p.display)}</div>
     <div class="dial">${dialSVG(arcs, dotM)}<div class="ctr"><div class="kicker${kc}">${k}</div><div class="big tnum">${big}</div><div class="sub">${sub}</div></div></div>
     <button class="swap" data-act="swap">Ce n'est pas toi ? Changer de badge</button></div>`;
@@ -1470,36 +1582,82 @@ document.addEventListener("input", e => {
   if (e.target.id === "badgein") badgeTry(e.target, document.getElementById("badgemsg"), v => {
     ls.set("d35.badge", v); state.me = BADGES[v][0] || ""; ls.set("d35.me", state.me); state.selDay = null; render(); window.scrollTo(0, 0);
   });
-  if (e.target.id === "qzbadge") badgeTry(e.target, document.getElementById("qzbmsg"), v => { qzStart(badgeName(v)); window.scrollTo(0, 0); });
+  if (e.target.id === "qzbadge") badgeTry(e.target, document.getElementById("qzbmsg"), v => { QZP = badgeName(v); QZ = null; render(); window.scrollTo(0, 0); });
 });
+/* ---------- semaine affichée (équipiers) ---------- */
+function weekBanner() {
+  if (state.mgr) { if (!["day", "team", "week", "mcal", "mpos"].includes(state.tab)) return ""; }
+  else if (state.tab !== "me" || !badgeWho()) return "";
+  const LW = wl(), cw = state.mgr ? pickIn(LW) : pickWeek(), nx = LW[cw + 1] ? cw + 1 : -1, w = LW[state.wi]; if (!w) return "";
+  const isNx = state.wi !== cw;
+  if (state.mgr) {
+    /* managers : toutes les semaines du mois, avec un repère clair */
+    const rel = i => i === cw ? L("Cette semaine", "هذا الأسبوع") : i === cw + 1 ? L("Semaine prochaine", "الأسبوع القادم") : i < cw ? (cw - i === 1 ? L("Semaine dernière", "الأسبوع الماضي") : L(`Il y a ${cw - i} semaines`, `قبل ${cw - i} أسابيع`)) : L(`Dans ${i - cw} semaines`, `بعد ${i - cw} أسابيع`);
+    const chips = LW.map((x, i) => `<button type="button" data-week="${i}" aria-pressed="${i === state.wi}" class="${i === cw ? "cur" : ""}">${rel(i)}<small>${esc(x.short)}</small></button>`).join("");
+    const msg = state.wi === cw ? L("Tu regardes cette semaine", "أنت ترى هذا الأسبوع") : L(`Attention : ${rel(state.wi).toLowerCase()}, pas la semaine actuelle`, `انتباه: ${rel(state.wi)}، ليس الأسبوع الحالي`);
+    return `<div class="wkban${isNx ? " nx" : ""}" role="status"><div class="wkt"><small>${msg}</small><b>${esc(w.short)}</b></div><div class="wkall" role="group" aria-label="${L("Choisir la semaine", "اختر الأسبوع")}">${chips}</div></div>`;
+  }
+  const seg = nx >= 0 ? `<div class="wkseg" role="group" aria-label="${L("Choisir la semaine", "اختر الأسبوع")}">
+      <button type="button" data-week="${cw}" aria-pressed="${!isNx}">${L("Cette semaine", "هذا الأسبوع")}<small>${esc(LW[cw].short)}</small></button>
+      <button type="button" data-week="${nx}" aria-pressed="${isNx}">${L("Semaine prochaine", "الأسبوع القادم")}<small>${esc(LW[nx].short)}</small></button></div>` : "";
+  return `<div class="wkban${isNx ? " nx" : ""}" role="status"><div class="wkt"><small>${isNx ? L("Attention : tu regardes la semaine prochaine", "انتباه: أنت ترى الأسبوع القادم") : L("Tu regardes cette semaine", "أنت ترى هذا الأسبوع")}</small><b>${esc(w.short)}</b></div>${seg}</div>`;
+}
 /* ---------- invitation à jouer au quiz ---------- */
 function qzToday() { const t = new Date(nowWall() - 300 * MIN); return t.toISOString().slice(0, 10); }
 function qzPlayedToday() { return ls.get("d35.quiz.last") === qzToday(); }
 var QZ_TGT = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" style="stroke:var(--accent)" stroke-width="6"/><circle cx="32" cy="32" r="17" fill="none" style="stroke:var(--accent)" stroke-width="6"/><circle cx="32" cy="32" r="6" style="fill:var(--accent)"/></svg>`;
+function qzNext(p) {
+  const pr = qzProg(p.display), lv = qzLevelOf(pr);
+  return { pr, lv, next: lv < 3 ? QZ_LV[lv] : null };
+}
 function qzPitch(p) {
+  const { lv, next } = qzNext(p);
   const top = qzTop(), i = top.findIndex(r => r.n === p.display), lead = top[0];
-  if (!lead) return "Personne n'a encore joué. Prends la <strong>1re place</strong> du classement !";
-  if (i === 0) return `Tu es <strong>en tête</strong> avec ${lead.s} pts. Défends ta place !`;
-  if (i > 0) return `Tu es <strong>n°${i + 1}</strong>. ${esc(lead.n)} mène avec <strong>${lead.s} pts</strong>. Tu peux le dépasser ?`;
-  return `<strong>${esc(lead.n)}</strong> mène avec <strong>${lead.s} pts</strong>. Tu peux faire mieux ?`;
+  const goal = next ? `Ton prochain défi : <strong>niveau ${next.k} · ${next.name}</strong>.` : `Tu es <strong>Expert Khouribga</strong> !`;
+  if (!lead) return `${goal} Le classement est vide : prends la <strong>1re place</strong> !`;
+  if (i === 0) return `${goal} Tu es <strong>en tête</strong> du classement, défends ta place !`;
+  if (i > 0) return `${goal} Tu es <strong>n°${i + 1}</strong>, ${esc(lead.n)} est en tête.`;
+  return `${goal} ${esc(lead.n)} est en tête au niveau ${lead.lv || 1}.`;
+}
+function qzTrackHTML(p) {
+  const { pr } = qzNext(p);
+  return `<div class="qztrack">${QZ_LV.map(L => { const st = qzStars(pr[L.k].g), open = qzUnlocked(pr, L.k); return `<span class="${st ? "done" : open ? "open" : "lock"}"><b aria-hidden="true">${st ? "✓" : open ? L.ico : "🔒"}</b>Niv. ${L.k}</span>`; }).join("")}</div>`;
 }
 function quizCard(p) {
   if (!p || state.mgr) return "";
+  const { lv, next } = qzNext(p);
   if (qzPlayedToday()) {
-    const mine = qzBoard().filter(r => r.n === p.display).sort((a, b) => b.s - a.s)[0];
-    return `<div class="qzc done"><span class="k">Quiz SPA</span><p>Bravo, tu as joué aujourd'hui${mine ? ` · ton record : <strong>${mine.s} pts</strong>` : ""}. ${qzPitch(p)}</p><button type="button" class="go" data-tab="quiz">Rejouer pour améliorer mon score</button></div>`;
+    return `<div class="qzc done"><span class="k">Quiz · ${lv}/3 niveaux réussis</span>${qzTrackHTML(p)}<p>Bravo, tu as joué aujourd'hui. ${qzPitch(p)}</p><button type="button" class="go" data-tab="quiz">${next ? `Tenter le niveau ${next.k}` : "Rejouer pour les 3 étoiles"}</button></div>`;
   }
-  return `<div class="qzc"><span class="tgt">${QZ_TGT}</span><span class="k">Défi du jour · Quiz SPA</span><b>20 questions : postes, standards et sécurité alimentaire</b><p>${qzPitch(p)}</p><button type="button" class="go" data-tab="quiz">Jouer maintenant</button></div>`;
+  return `<div class="qzc"><span class="tgt">${QZ_TGT}</span><span class="k">Nouveau · Quiz à 3 niveaux</span><b>${next ? (lv ? `Débloque le niveau ${next.k} · ${next.name}` : "Deviens Expert Khouribga") : "Tu es Expert Khouribga 🎉"}</b>${qzTrackHTML(p)}<p>${qzPitch(p)}</p><button type="button" class="go" data-tab="quiz">${next ? `Jouer le niveau ${next.k}` : "Rejouer"}</button></div>`;
+}
+/* annonce unique de la nouveauté (une fois par téléphone) */
+function qzNews(p) {
+  if (ls.get("d35.news.lv")) return false;
+  ls.set("d35.news.lv", "1"); ls.set("d35.qzpop." + qzToday(), "1");
+  const el = document.createElement("div"); el.id = "qzpop";
+  const conf = Array.from({ length: 20 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${["var(--accent)", "#E5484D", "#3DD68C", "#6FB6F2"][k % 4]};animation-delay:${(k % 6) * .12}s;--dx:${(k % 2 ? 1 : -1) * (10 + k * 3)}px"></i>`).join("");
+  el.innerHTML = `<div class="box news" role="dialog" aria-modal="true" aria-labelledby="qzpt"><span class="conf" aria-hidden="true">${conf}</span>
+    <span class="newtag">Nouveau</span>
+    <h2 id="qzpt">Le quiz devient un jeu, ${esc(String(p.display).split(" ")[0])} !</h2>
+    <div class="nlv">${QZ_LV.map(L => `<div class="${L.k === 1 ? "open" : "lock"}"><b aria-hidden="true">${L.k === 1 ? L.ico : "🔒"}</b><span>Niveau ${L.k}<small>${L.name}</small></span></div>`).join("")}</div>
+    <p>Réussis chaque niveau avec <strong>8 bonnes réponses sur 10</strong>, gagne des étoiles et deviens <strong>Expert Khouribga</strong>. Le classement repart à zéro : c'est le moment de prendre la 1re place !</p>
+    <button type="button" class="go" data-qzpop="go">Découvrir les niveaux</button><button type="button" class="later" data-qzpop="later">Plus tard</button></div>`;
+  document.body.appendChild(el); el.querySelector(".go").focus();
+  return true;
 }
 function qzNudge() {
   const tab = document.querySelector('.tab[data-tab="quiz"]');
   const p = badgeWho(), need = p && !state.mgr && !qzPlayedToday();
   if (tab) tab.classList.toggle("dot", !!need);
-  if (!need || state.tab !== "me" || QZ) return;
-  const key = "d35.qzpop." + qzToday();
-  if (ls.get(key)) return;
+  if (tab) tab.classList.toggle("new", !!p && !state.mgr && !ls.get("d35.news.tab"));
+  if (!p || state.mgr || state.tab !== "me" || QZ) return;
   const g = document.getElementById("gate"); if (g && !g.hidden && getComputedStyle(g).display !== "none") return;
   if (document.getElementById("bdpop") || document.getElementById("qzpop") || (document.getElementById("notif") && !document.getElementById("notif").hidden)) return;
+  if (qzNews(p)) return;
+  if (!need) return;
+  const key = "d35.qzpop." + qzToday();
+  if (ls.get(key)) return;
   ls.set(key, "1");
   const el = document.createElement("div"); el.id = "qzpop";
   const t3 = qzTop().slice(0, 3), med = ["🥇", "🥈", "🥉"];
@@ -1514,6 +1672,59 @@ document.addEventListener("click", e => {
   if (e.target === pop || (b && b.dataset.qzpop === "later")) { pop.remove(); return; }
   if (b && b.dataset.qzpop === "go") { pop.remove(); state.tab = "quiz"; ls.set("d35.tab", "quiz"); render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.getElementById("qzbadge"); if (i) i.focus(); }, 50); }
 });
+/* après la fermeture d'une autre fenêtre (anniversaire, notifications…), on relance l'invitation */
+document.addEventListener("click", () => { setTimeout(() => { try { qzNudge(); } catch (e) {} }, 400); });
+/* ---------- tableau planning (managers) ---------- */
+function streakFlags(start) {
+  /* jours où un équipier dépasse 6 jours de travail d'affilée (managers non contrôlés) */
+  const D0 = st => { const [y, m, d] = st.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const cal = {}; (DATA.weeks || []).forEach(w => w.people.forEach(p => (p.s || []).forEach((x, j) => { (cal[p.n] = cal[p.n] || {})[D0(w.start) + j * DAY] = !!x; })));
+  const t0 = D0(start), out = new Set();
+  Object.keys(cal).forEach(n => {
+    const c = cal[n], ks = Object.keys(c).map(Number).sort((a, b) => a - b); if (!ks.length) return;
+    let run = 0;
+    for (let t = ks[0]; t <= t0 + 6 * DAY; t += DAY) { run = c[t] ? run + 1 : 0; if (run > RULES.maxRun && t >= t0) out.add(n + "|" + Math.round((t - t0) / DAY)); }
+  });
+  return out;
+}
+function viewTable() {
+  const wk = W; if (!wk || !wk.people) return "";
+  const pub = (DATA.weeks || []).find(x => x.start === wk.start);
+  const crew = new Set(pub ? pub.people.map(p => p.n) : []);
+  const streak = streakFlags(wk.start), bi = bizIndex(nowWall());
+  const isThisWeek = bi >= 0 && bi <= 6;
+  const hh = m => { const h = Math.floor(m / 60), r = m % 60; return r ? `${h}h${String(r).padStart(2, "0")}` : `${h}h`; };
+  let issues = 0;
+  const row = p => {
+    let tot = 0, days = 0;
+    const cells = DN.map((d, i) => {
+      const x = p.byDay[i], tc = isThisWeek && i === bi ? " tcol" : "";
+      const why = [];
+      if (x) { const m = x.em - x.sm; tot += m; days++; if (crew.has(p.n)) { if (m < RULES.minShift) why.push("< 2 h"); if (m > RULES.maxShift) why.push("> 10 h"); } }
+      if (crew.has(p.n) && streak.has(p.n + "|" + i)) why.push("7e jour");
+      if (why.length) issues++;
+      const bad = why.length ? ` bad" data-why="${why.join(" · ")}` : "";
+      if (!x) return `<td class="off${tc}${bad}">OFF</td>`;
+      return `<td class="sh ${x.svc}${tc}${bad}"><span>${x.s}</span><span>${x.close ? "Close" : x.e}</span></td>`;
+    }).join("");
+    return `<tr data-nm="${esc(p.display.toLowerCase())}"><td class="nm">${esc(p.display)}<small>${days} j · ${hh(tot)}</small></td>${cells}<td class="tot">${hh(tot)}</td></tr>`;
+  };
+  /* équipiers uniquement, sans les managers */
+  const crewRows = wk.people.filter(p => crew.has(p.n));
+  const body = crewRows.map(row).join("");
+  const head = DN.map((d, i) => `<th class="${isThisWeek && i === bi ? "today" : ""}">${DNL[i].slice(0, 3)}.<b>${dateOf(i).d}</b></th>`).join("");
+  const eff = DN.map((d, i) => `<td>${crewRows.filter(p => p.byDay[i]).length}</td>`).join("");
+  const hrs = DN.map((d, i) => `<td>${hh(crewRows.reduce((a, p) => a + (p.byDay[i] ? p.byDay[i].em - p.byDay[i].sm : 0), 0))}</td>`).join("");
+  const all = crewRows.reduce((a, p) => a + p.shifts.reduce((b, x) => b + x.em - x.sm, 0), 0);
+  return `<section class="rise">
+    <div class="tbl-head"><div><div class="label">${L("Espace managers", "فضاء المدراء")} · ${esc(wk.short || "")}</div><h1 class="h-display">${L("Planning des équipiers", "برنامج الفريق")}</h1></div>
+      <span class="tbl-st ${issues ? "ko" : "ok"}">${issues ? `${issues} case${issues > 1 ? "s" : ""} à corriger` : "Règles respectées"}</span></div>
+    <div class="tbl-tools"><div class="tbl-leg"><span><i style="background:var(--matin)"></i>Matin</span><span><i style="background:var(--midi)"></i>Journée</span><span><i style="background:var(--soir)"></i>Soir</span><span><i style="background:#0B0B0B;border:1px solid var(--line)"></i>OFF</span><span><i style="background:rgba(255,90,96,.5)"></i>Règle non respectée</span></div></div>
+    <div class="tbl-wrap"><table class="ptab"><thead><tr><th class="nm">${L("Nom", "الاسم")}</th>${head}<th>Total</th></tr></thead>
+      <tbody>${body}</tbody>
+      <tfoot><tr><td class="nm">${L("Effectif", "العدد")}</td>${eff}<td></td></tr><tr><td class="nm">${L("Heures", "الساعات")}</td>${hrs}<td class="tot">${hh(all)}</td></tr></tfoot></table></div>
+  </section>`;
+}
 /* ---------- contrôle des règles sociales (managers) ---------- */
 var RULES = { minShift: 120, maxShift: 600, maxRun: 6 };
 function rulesCheck(start) {
@@ -1559,33 +1770,56 @@ function rulesHTML() {
   </div></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rwk]"); if (b) { state.rulesWk = b.dataset.rwk; render(); } });
-/* ---------- quiz SPA ---------- */
-var QZ_N = 20, QZ_T = 25;
-var QZ = null, _qzTimer = null;
+/* ---------- quiz SPA : 3 niveaux ---------- */
+var QZ_N = 10, QZ_T = 25, QZ_PASS = 8;
+var QZ_LV = [
+  { k: 1, name: "Équipier", sub: "Postes SPA, service, lavage des mains", ico: "🍟" },
+  { k: 2, name: "Confirmé", sub: "Cuisson, temps de retenue, DLC, nettoyage", ico: "⏱️" },
+  { k: 3, name: "Expert", sub: "Températures, grammages, glaces, sécurité", ico: "🏆" }
+];
+var QZ = null, QZP = null, _qzTimer = null, _qzRemote = null, _qzLoading = false;
 function qzShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function qzLocal() { try { return JSON.parse(ls.get("d35.quiz") || "{}"); } catch (e) { return {}; } }
-var _qzRemote = null, _qzLoading = false;
-function qzBoard() {
-  if (QUIZ_URL) {
-    if (!_qzRemote && !_qzLoading) { _qzLoading = true; fetch(QUIZ_URL).then(r => r.json()).then(j => { _qzRemote = j; _qzLoading = false; if ((state.tab === "quiz" || state.tab === "me") && !QZ) render(); }).catch(() => { _qzLoading = false; }); }
-    if (_qzRemote) return _qzRemote;
+function qzStars(g) { return g >= 10 ? 3 : g >= 9 ? 2 : g >= QZ_PASS ? 1 : 0; }
+function qzLocal() { try { const o = JSON.parse(ls.get("d35.qzlv") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+/* progression d'un joueur : { 1: {b: meilleur score, g: meilleures bonnes réponses}, 2: …, 3: … } */
+function qzProg(name) {
+  const out = { 1: { b: 0, g: 0 }, 2: { b: 0, g: 0 }, 3: { b: 0, g: 0 } };
+  const merge = src => { if (!src) return; [1, 2, 3].forEach(k => { const x = src[k]; if (x) { out[k].b = Math.max(out[k].b, +x.b || 0); out[k].g = Math.max(out[k].g, +x.g || 0); } }); };
+  merge(qzLocal()[name]);
+  const r = qzRemoteList().find(p => p.n === name);
+  if (r) merge({ 1: { b: r.b[1], g: r.g[1] }, 2: { b: r.b[2], g: r.g[2] }, 3: { b: r.b[3], g: r.g[3] } });
+  return out;
+}
+function qzLevelOf(pr) { let lv = 0; [1, 2, 3].forEach(k => { if (pr[k].g >= QZ_PASS && lv === k - 1) lv = k; }); return lv; }
+function qzUnlocked(pr, k) { return k === 1 || pr[k - 1].g >= QZ_PASS; }
+function qzRemoteList() {
+  if (!QUIZ_URL) return [];
+  if (!_qzRemote && !_qzLoading) {
+    _qzLoading = true;
+    fetch(QUIZ_URL).then(r => r.json()).then(j => { _qzRemote = j; _qzLoading = false; if ((state.tab === "quiz" || state.tab === "me") && !(QZ && !QZ.done)) render(); }).catch(() => { _qzLoading = false; });
   }
-  const o = qzLocal(); return Object.keys(o).map(n => ({ n, s: o[n].s, d: o[n].d }));
+  /* nouveau format (v2) seulement ; l'ancien format sans niveaux est ignoré */
+  return _qzRemote && _qzRemote.v === 2 && Array.isArray(_qzRemote.players) ? _qzRemote.players.map(p => ({ n: p.n, b: p.b || {}, g: p.g || {} })) : [];
 }
-function qzSave(name, score) {
+function qzRemoteOk() { return !!(_qzRemote && _qzRemote.v === 2); }
+/* classement : niveau atteint, puis total des meilleurs scores */
+function qzBoard() {
+  const names = new Set([...Object.keys(qzLocal()), ...qzRemoteList().map(p => p.n)]);
+  return [...names].map(n => { const pr = qzProg(n); const pts = pr[1].b + pr[2].b + pr[3].b; return { n, lv: qzLevelOf(pr), pts, s: pts }; }).filter(r => r.pts > 0);
+}
+function qzTop() { return qzBoard().sort((a, b) => b.lv - a.lv || b.pts - a.pts).slice(0, 5); }
+function qzSave(name, lv, score, good) {
   ls.set("d35.quiz.last", qzToday());
-  const o = qzLocal(); if (!o[name] || score > o[name].s) o[name] = { s: score, d: new Date().toISOString().slice(0, 10) };
-  ls.set("d35.quiz", JSON.stringify(o));
-  if (QUIZ_URL) { try { fetch(QUIZ_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ n: name, s: score }) }).then(() => { _qzRemote = null; setTimeout(() => { if ((state.tab === "quiz" || state.tab === "me") && !QZ) render(); }, 1500); }); } catch (e) {} }
+  const o = qzLocal(); o[name] = o[name] || {}; const x = o[name][lv] || { b: 0, g: 0 };
+  o[name][lv] = { b: Math.max(x.b, score), g: Math.max(x.g, good) };
+  ls.set("d35.qzlv", JSON.stringify(o));
+  if (QUIZ_URL) { try { fetch(QUIZ_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ n: name, s: score, lv, g: good }) }).then(() => { setTimeout(() => { _qzRemote = null; if (state.tab === "quiz" && !(QZ && !QZ.done)) render(); }, 1500); }); } catch (e) {} }
 }
-function qzTop() {
-  const best = {}; qzBoard().forEach(r => { if (r && r.n && (!best[r.n] || r.s > best[r.n].s)) best[r.n] = r; });
-  return Object.values(best).sort((a, b) => b.s - a.s).slice(0, 5);
-}
-function qzStart(name) {
-  if (!name) return;
-  QZ = { name: name, qs: qzShuffle(QUIZ_Q).slice(0, QZ_N).map(x => ({ ...x, o: qzShuffle(x.a) })), i: 0, score: 0, good: 0, picked: null, t0: Date.now() };
-  render(); qzTick();
+function qzStart(lv) {
+  if (!QZP) return;
+  const pool = QUIZ_Q.filter(q => q.l === lv);
+  QZ = { name: QZP, lv, qs: qzShuffle(pool).slice(0, QZ_N).map(x => ({ ...x, o: qzShuffle(x.a) })), i: 0, score: 0, good: 0, picked: null, t0: Date.now() };
+  render(); window.scrollTo(0, 0); qzTick();
 }
 function qzTick() {
   clearInterval(_qzTimer);
@@ -1608,57 +1842,92 @@ function qzPick(k) {
   render();
   setTimeout(() => {
     if (!QZ) return;
-    if (QZ.i + 1 >= QZ.qs.length) { QZ.done = true; qzSave(QZ.name, QZ.score); render(); return; }
+    if (QZ.i + 1 >= QZ.qs.length) {
+      const before = qzProg(QZ.name);
+      QZ.wasUnlocked = QZ.lv < 3 && qzUnlocked(before, QZ.lv + 1);
+      QZ.done = true; qzSave(QZ.name, QZ.lv, QZ.score, QZ.good); render(); return;
+    }
     QZ.i++; QZ.picked = null; QZ.t0 = Date.now(); render(); qzTick();
   }, ok ? 1500 : 3200);
 }
+function qzStarsHTML(n) { return `<span class="stars" aria-label="${n} étoile${n > 1 ? "s" : ""} sur 3">${[1, 2, 3].map(k => `<i class="${k <= n ? "on" : ""}">★</i>`).join("")}</span>`; }
 function qzBoardHTML(meName) {
   const top = qzTop(), pod = top.slice(0, 3), rest = top.slice(3);
   const cls = r => r.n === meName ? " me" : "";
+  const lvl = r => r.lv ? `Niv. ${r.lv} · ${QZ_LV[r.lv - 1].name}` : "Niv. 1 en cours";
   if (!top.length) return `<div class="qz-top"><div class="label">Top 5</div><p class="ntempty">Personne n'a encore joué. Sois le premier !</p></div>`;
   return `<div class="qz-top"><div class="label">Top 5</div>
-    <div class="pod">${pod.map((r, k) => `<div class="p${k + 1}${cls(r)}"><span class="rk">${k + 1}</span><span class="nm">${esc(r.n)}</span><span class="pt">${r.s} pts</span></div>`).join("")}</div>
-    ${rest.length ? `<div class="lb">${rest.map((r, k) => `<div class="${cls(r)}"><span class="rk">${k + 4}</span><span class="nm">${esc(r.n)}</span><span class="pt">${r.s} pts</span></div>`).join("")}</div>` : ""}
-    <p class="qz-note">${QUIZ_URL ? "Classement commun de toute l'équipe. Seul ton meilleur score compte." : "Classement des parties jouées sur ce téléphone. Seul le meilleur score de chacun compte."}</p></div>`;
+    <div class="pod">${pod.map((r, k) => `<div class="p${k + 1}${cls(r)}"><span class="rk">${k + 1}</span><span class="nm">${esc(r.n)}</span><span class="lv">${lvl(r)}</span><span class="pt">${r.pts} pts</span></div>`).join("")}</div>
+    ${rest.length ? `<div class="lb">${rest.map((r, k) => `<div class="${cls(r)}"><span class="rk">${k + 4}</span><span class="nm">${esc(r.n)}<small>${lvl(r)}</small></span><span class="pt">${r.pts} pts</span></div>`).join("")}</div>` : ""}
+    <p class="qz-note">Classé d'abord par niveau atteint, puis par points.${QUIZ_URL && !qzRemoteOk() ? " Classement de ce téléphone en attendant la mise à jour de la Google Sheet." : ""}</p></div>`;
+}
+function qzMapHTML() {
+  const pr = qzProg(QZP), cur = qzLevelOf(pr);
+  const nodes = QZ_LV.map(L => {
+    const open = qzUnlocked(pr, L.k), st = qzStars(pr[L.k].g), done = st > 0;
+    const state_ = done ? "done" : open ? "open" : "lock";
+    const right = done ? qzStarsHTML(st) : open ? `<span class="go">Jouer</span>` : `<span class="lockico" aria-hidden="true">🔒</span>`;
+    const info = done ? `Meilleur : ${pr[L.k].g}/10 · ${pr[L.k].b} pts` : open ? `${QZ_PASS} bonnes réponses sur 10 pour réussir` : `Réussis le niveau ${L.k - 1} pour débloquer`;
+    return `<button type="button" class="lvnode ${state_}" data-qzlv="${L.k}"${open ? "" : " disabled"}><span class="ico" aria-hidden="true">${L.ico}</span><span class="tx"><small>Niveau ${L.k}</small><b>${L.name}</b><em>${L.sub}</em><em class="inf">${info}</em></span>${right}</button>`;
+  }).join(`<span class="lvpath" aria-hidden="true"></span>`);
+  const allDone = qzStars(pr[3].g) > 0;
+  return `<div class="qz-hero"><div class="qz-cat">Quiz · Salut ${esc(QZP.split(" ")[0])} !</div>
+    <h2>${allDone ? "Expert Khouribga 🎉" : cur ? `Niveau ${cur} réussi, continue !` : "Commence par le niveau 1"}</h2>
+    <p>10 questions par partie, ${QZ_T} s par question. Il faut ${QZ_PASS} bonnes réponses sur 10 pour débloquer le niveau suivant. 3 étoiles = 10/10.</p>
+    <div class="lvmap">${nodes}</div>
+    <button type="button" class="qz-quit" data-qzact="who">Ce n'est pas toi ? Changer de joueur</button></div>`;
 }
 function viewQuiz() {
-  const p = me();
   if (QZ && !QZ.done) {
     const q = QZ.qs[QZ.i], k0 = QZ.picked;
     const opts = q.o.map((t, k) => { let c = ""; if (k0 !== null) { if (t === q.a[0]) c = "ok"; else if (k === k0) c = "ko"; } return `<button type="button" data-qz="${k}" class="${c}"${k0 !== null ? " disabled" : ""}>${esc(t)}</button>`; }).join("");
     const fb = k0 === null ? "" : QZ.lastOk ? `<div class="qz-fb ok">Bonne réponse !</div>` : `<div class="qz-fb ko">${k0 < 0 ? "Temps écoulé." : "Raté."} La bonne réponse : ${esc(q.a[0])}</div>`;
+    if (k0 !== null) q.res = QZ.lastOk;
+    const dots = QZ.qs.map((x, k) => `<i class="${k < QZ.i || (k === QZ.i && k0 !== null) ? (x.res ? "g" : "b") : k === QZ.i ? "c" : ""}"></i>`).join("");
     return `<section class="rise"><div class="qz-play">
-      <div class="qz-bar"><span>Question ${QZ.i + 1} / ${QZ.qs.length}</span><span id="qzsec">${QZ_T} s</span><b>${QZ.score} pts</b></div>
+      <div class="qz-bar"><span>Niveau ${QZ.lv} · ${QZ_LV[QZ.lv - 1].name}</span><span id="qzsec">${QZ_T} s</span><b>${QZ.score} pts</b></div>
       <div class="qz-time" aria-hidden="true"><i style="transform:scaleX(${k0 === null ? 1 : 0})"></i></div>
-      <div class="qz-cat">${esc(q.c)}</div><h2 class="qz-q">${esc(q.q)}</h2>
+      <div class="qz-dots" aria-label="Question ${QZ.i + 1} sur ${QZ.qs.length}, ${QZ.good} bonnes réponses">${dots}</div>
+      <div class="qz-cat">Question ${QZ.i + 1} / ${QZ.qs.length} · ${esc(q.c)}</div><h2 class="qz-q">${esc(q.q)}</h2>
       <div class="qz-opts">${opts}</div>${fb}
       <button type="button" class="qz-quit" data-qzact="quit">Abandonner la partie</button></div></section>`;
   }
   if (QZ && QZ.done) {
-    const rank = qzTop().findIndex(r => r.n === QZ.name);
-    return `<section class="rise"><div class="qz-hero qz-end">
-      <div class="qz-cat">Partie terminée</div><div class="big">${QZ.score}</div><div class="qz-me">points · <b>${QZ.good} / ${QZ.qs.length}</b> bonnes réponses</div>
-      <p>${QZ.good >= 18 ? "Excellent, tu maîtrises les standards du restaurant !" : QZ.good >= 12 ? "Bien joué ! Encore un effort pour le podium." : "Relis les fiches de formation et retente ta chance."}${rank >= 0 ? ` Tu es n°${rank + 1} du classement.` : ""}</p>
-      <button type="button" class="qz-go" data-qzact="start">Rejouer</button><button type="button" class="qz-quit" data-qzact="home">Voir le classement</button></div>${qzBoardHTML(QZ.name)}</section>`;
+    const st = qzStars(QZ.good), passed = st > 0, newly = passed && QZ.lv < 3 && !QZ.wasUnlocked;
+    const conf = passed ? `<span class="conf" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 41) % 100}%;background:${["var(--accent)", "#E5484D", "#3DD68C", "#6FB6F2"][k % 4]};animation-delay:${(k % 7) * .1}s;--dx:${(k % 2 ? 1 : -1) * (10 + k * 3)}px"></i>`).join("")}</span>` : "";
+    const msg = !passed ? `Il te fallait ${QZ_PASS} bonnes réponses. Relis la fiche et retente ta chance !`
+      : QZ.lv === 3 ? "Bravo, tu es Expert Khouribga !" : newly ? `Niveau ${QZ.lv + 1} · ${QZ_LV[QZ.lv].name} débloqué !` : st === 3 ? "Parfait, 10 sur 10 !" : "Niveau réussi !";
+    return `<section class="rise"><div class="qz-hero qz-end${passed ? " win" : ""}">${conf}
+      <div class="qz-cat">Niveau ${QZ.lv} · ${QZ_LV[QZ.lv - 1].name}</div>
+      ${qzStarsHTML(st)}
+      <div class="big">${QZ.good}<span>/10</span></div><div class="qz-me"><b>${QZ.score} pts</b></div>
+      <p class="msg">${msg}</p>
+      ${newly ? `<button type="button" class="qz-go" data-qzlv="${QZ.lv + 1}">Jouer le niveau ${QZ.lv + 1}</button>` : `<button type="button" class="qz-go" data-qzlv="${QZ.lv}">${passed ? "Rejouer pour les 3 étoiles" : "Réessayer"}</button>`}
+      <button type="button" class="qz-quit" data-qzact="home">Voir mes niveaux</button></div>${qzBoardHTML(QZ.name)}</section>`;
   }
+  if (QZP) return `<section class="rise">${qzMapHTML()}${qzBoardHTML(QZP)}</section>`;
   return `<section class="rise"><div class="qz-hero">
-    <div class="qz-cat">Quiz · postes, standards et sécurité</div>
-    <h2>Es-tu incollable sur le restaurant ?</h2>
-    <p>Postes SPA, températures, DLC, temps de cuisson, grammages, nettoyage, sécurité alimentaire… ${QZ_N} questions tirées au hasard parmi ${QUIZ_Q.length}.</p>
-    <div class="qz-rules"><span>${QZ_T} s par question</span><span>50 pts par bonne réponse</span><span>Jusqu'à +25 pts de rapidité</span></div>
+    <div class="qz-cat">Quiz · 3 niveaux à débloquer</div>
+    <h2>Deviens Expert Khouribga</h2>
+    <div class="lvmini">${QZ_LV.map(L => `<span><b>${L.ico}</b>Niv. ${L.k} · ${L.name}</span>`).join("")}</div>
+    <p>Réponds à 10 questions. Avec ${QZ_PASS} bonnes réponses, tu débloques le niveau suivant.</p>
     <label class="bdg-l" for="qzbadge">Entre ton numéro de badge pour jouer</label>
     <input id="qzbadge" class="bdg-in" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="N° de badge">
-    <div class="bdg-msg" id="qzbmsg" aria-live="polite">Le quiz démarre tout seul dès que ton badge est reconnu.</div>
-  </div>${qzBoardHTML(p && p.display)}</section>`;
+    <div class="bdg-msg" id="qzbmsg" aria-live="polite">Tes niveaux s'affichent dès que ton badge est reconnu.</div>
+  </div>${qzBoardHTML(null)}</section>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.qz !== undefined) { qzPick(+b.dataset.qz); return; }
+  if (b.dataset.qzlv) { qzStart(+b.dataset.qzlv); return; }
   const a = b.dataset.qzact;
   if (a === "start") { QZ = null; render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.getElementById("qzbadge"); if (i) i.focus(); }, 50); }
   else if (a === "quit") { clearInterval(_qzTimer); QZ = null; render(); }
-  else if (a === "home") { QZ = null; render(); }
-  else if (b.dataset.tab && b.dataset.tab !== "quiz" && QZ && !QZ.done) { clearInterval(_qzTimer); QZ = null; }
+  else if (a === "home") { QZ = null; render(); window.scrollTo(0, 0); }
+  else if (a === "who") { QZ = null; QZP = null; render(); setTimeout(() => { const i = document.getElementById("qzbadge"); if (i) i.focus(); }, 50); }
+  /* en quittant l'onglet Quiz, on oublie le joueur : le badge est redemandé à la prochaine visite */
+  else if (b.dataset.tab && b.dataset.tab !== "quiz") { clearInterval(_qzTimer); QZ = null; QZP = null; }
+  if (b.dataset.tab === "quiz" || (b.dataset.qzpop === "go")) { ls.set("d35.news.tab", "1"); const t = document.querySelector('.tab[data-tab="quiz"]'); if (t) t.classList.remove("new"); }
 });
 /* ---------- cloche : anniversaires et fêtes ---------- */
 function notifItems() {
@@ -1758,14 +2027,18 @@ function render() {
   const d0 = dateOf(0), d6 = dateOf(6);
   document.getElementById("weeklabel").textContent = `${L("Khouribga", "خريبكة")} · ${d0.d} – ${d6.d} ${d6.m}`;
   const wp = document.getElementById("weekpick");
-  wp.hidden = wl().length < 2;
-  wp.innerHTML = wl().map((w, i) => `<button class="chip" data-week="${i}" aria-pressed="${i === state.wi}">${w.short}</button>`).join("");
+  { /* équipiers et managers : seulement cette semaine et la semaine prochaine */
+    const LW = wl(), cw = state.mgr ? pickIn(LW) : pickWeek(), nx = LW[cw + 1] ? cw + 1 : -1;
+    if (!state.mgr && state.wi !== cw && state.wi !== nx) state.wi = cw;
+    if (state.mgr && !LW[state.wi]) state.wi = cw;
+    wp.hidden = true; wp.innerHTML = "";
+  }
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.tab));
   const v = document.getElementById("view");
-  const inner = state.tab === "day" ? viewDay() : (state.mgr && state.tab === "team") ? viewDay(true) : state.tab === "week" ? viewWeek() : state.tab === "stars" ? viewStars() : state.tab === "bday" ? viewBday() : state.tab === "quiz" ? viewQuiz() : (state.mgr && state.tab === "minfo") ? viewMinfo() : (state.mgr && state.tab === "mcal") ? viewMcal() : (state.mgr && state.tab === "mpos") ? viewPostes() : (state.mgr && state.tab === "mprev") ? viewPrev() : viewMe();
+  const inner = state.tab === "day" ? viewDay() : (state.mgr && state.tab === "team") ? viewDay(true) : state.tab === "week" ? (state.mgr ? viewTable() + viewWeek() : viewWeek()) : state.tab === "stars" ? viewStars() : state.tab === "bday" ? viewBday() : state.tab === "quiz" ? viewQuiz() : (state.mgr && state.tab === "minfo") ? viewMinfo() : (state.mgr && state.tab === "mcal") ? viewMcal() : (state.mgr && state.tab === "mpos") ? viewPostes() : (state.mgr && state.tab === "mprev") ? viewPrev() : viewMe();
   { const f = festNow(); if (f) document.documentElement.dataset.fest = f[0]; else delete document.documentElement.dataset.fest; }
   setTimeout(updateBell, 0); setTimeout(qzNudge, 700);
-  v.innerHTML = festBanner() + (state.mgr ? "" : bdayBanner()) + holBanner() + inner;
+  v.innerHTML = weekBanner() + festBanner() + (state.mgr ? "" : bdayBanner()) + holBanner() + inner;
   if (!state.mgr) bdayPop();
   document.querySelector(".tabs").classList.toggle("mgrmode", !!state.mgr);
   document.getElementById("mgrbar").hidden = !state.mgr;
@@ -1801,7 +2074,7 @@ function gate(step) {
   if (step === 1) {
     el.innerHTML = `<div class="bdbox"><div class="gbrand">DRIVE 35 · KHOURIBGA</div><div class="bdemoji">🍔</div><h2>Bienvenue · مرحبا</h2><p>Choisis ta langue · اختر لغتك</p>
       <button class="gbtn main" data-gl="fr">Français</button><button class="gbtn" data-gl="ar">العربية</button>
-      <div class="gteaser"><span class="tro" aria-hidden="true">🏆</span><span><b>Nouveau : le Quiz SPA</b><small>Entre dans le Top 5 de l'équipe</small></span></div></div>`;
+      <div class="gteaser"><span class="tro" aria-hidden="true">🏆</span><span><b>Nouveau : le quiz à 3 niveaux</b><small>Débloque-les et deviens Expert Khouribga</small></span></div></div>`;
     el.querySelectorAll("[data-gl]").forEach(b => b.addEventListener("click", () => {
       lang = b.dataset.gl; ls.set("d35.lang", lang); applyLang(); render(); gate(2); bdayPop(); { const bp = document.getElementById("bdpop"); if (bp) document.body.appendChild(bp); }
     }));
